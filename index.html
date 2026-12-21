@@ -8,13 +8,14 @@
   :root {
     --bg: #07080d;
     --card: rgba(255,255,255,0.035);
-    --card-hover: rgba(255,255,255,0.06);
+    --card-hover: rgba(255,255,255,0.07);
     --border: rgba(255,255,255,0.08);
-    --border-hover: rgba(124,92,255,0.45);
+    --border-hover: rgba(124,92,255,0.6);
     --text: #eef0f6;
     --muted: #8b93a7;
     --accent: #7c5cff;
     --accent2: #22d3ee;
+    --accent3: #f472b6;
     --discord: #5865F2;
   }
 
@@ -36,34 +37,34 @@
     content: "";
     position: fixed;
     border-radius: 50%;
-    filter: blur(120px);
+    filter: blur(130px);
     z-index: -1;
     pointer-events: none;
-    opacity: 0.55;
+    opacity: 0.6;
   }
 
   body::before {
-    width: 520px; height: 520px;
+    width: 560px; height: 560px;
     background: var(--accent);
-    top: -180px; left: -140px;
-    animation: float1 14s ease-in-out infinite;
+    top: -200px; left: -160px;
+    animation: float1 16s ease-in-out infinite;
   }
 
   body::after {
-    width: 460px; height: 460px;
+    width: 500px; height: 500px;
     background: var(--accent2);
-    bottom: -180px; right: -140px;
-    animation: float2 18s ease-in-out infinite;
+    bottom: -200px; right: -160px;
+    animation: float2 20s ease-in-out infinite;
   }
 
   @keyframes float1 {
     0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(60px, 40px) scale(1.08); }
+    50% { transform: translate(80px, 60px) scale(1.12); }
   }
 
   @keyframes float2 {
     0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-50px, -30px) scale(1.06); }
+    50% { transform: translate(-70px, -50px) scale(1.08); }
   }
 
   .container {
@@ -71,35 +72,56 @@
     margin: 0 auto;
     padding: 0 24px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
-  header { padding: 88px 0 48px; text-align: center; }
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  header {
+    padding: 88px 0 48px;
+    text-align: center;
+    position: relative;
+  }
 
   .avatar {
     width: 112px; height: 112px;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 24px;
-    box-shadow: 0 0 60px rgba(124,92,255,0.45);
-    border: 3px solid rgba(255,255,255,0.1);
-    position: relative;
-    animation: floatAvatar 6s ease-in-out infinite;
+    box-shadow: 0 0 0 rgba(124,92,255,0.6);
+    border: 3px solid rgba(255,255,255,0.12);
+    animation: floatAvatar 6s ease-in-out infinite, pulseGlow 3s ease-in-out infinite;
   }
 
   @keyframes floatAvatar {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 30px rgba(124,92,255,0.35); }
+    50% { box-shadow: 0 0 60px rgba(124,92,255,0.65); }
   }
 
   h1 {
-    font-size: clamp(28px, 6vw, 46px);
+    font-size: clamp(28px, 6vw, 48px);
     font-weight: 800;
     letter-spacing: 0.5px;
-    background: linear-gradient(90deg, #fff 0%, #c8c4ff 40%, #7fe9ff 100%);
+    background: linear-gradient(90deg, #fff 0%, #c8c4ff 30%, #7fe9ff 60%, #f472b6 100%);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
   }
 
   .subtitle {
@@ -107,6 +129,13 @@
     font-size: 16px;
     margin-top: 10px;
     letter-spacing: 0.4px;
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .status {
@@ -132,8 +161,8 @@
   }
 
   @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
   }
 
   .links {
@@ -157,12 +186,27 @@
     border: 1px solid var(--border);
     backdrop-filter: blur(10px);
     transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .links a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .links a:hover::after {
+    transform: translateX(100%);
   }
 
   .links a:hover {
     border-color: var(--accent);
-    box-shadow: 0 0 24px rgba(124,92,255,0.35);
-    transform: translateY(-3px);
+    box-shadow: 0 0 28px rgba(124,92,255,0.45);
+    transform: translateY(-4px) scale(1.03);
     background: var(--card-hover);
   }
 
@@ -201,12 +245,14 @@
     border: 1px solid var(--border);
     border-radius: 18px;
     padding: 22px;
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     backdrop-filter: blur(14px);
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transform-style: preserve-3d;
+    will-change: transform;
   }
 
   .card::before {
@@ -214,25 +260,36 @@
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(124,92,255,0.6), transparent);
+    background: linear-gradient(90deg, transparent, rgba(124,92,255,0.8), transparent);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
 
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle, rgba(124,92,255,0.25), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
   .card:hover {
     border-color: var(--border-hover);
-    transform: translateY(-5px);
-    box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(124,92,255,0.25);
     background: var(--card-hover);
   }
 
   .card:hover::before { opacity: 1; }
+  .card:hover::after { opacity: 1; }
 
   .card h3 {
     font-size: 17px;
     margin-bottom: 8px;
     font-weight: 700;
     word-break: break-word;
+    color: #fff;
   }
 
   .card p {
@@ -251,6 +308,12 @@
     margin-top: 14px;
     background: rgba(34,211,238,0.05);
     align-self: flex-start;
+    transition: 0.2s;
+  }
+
+  .card:hover .tag {
+    border-color: rgba(34,211,238,0.6);
+    box-shadow: 0 0 12px rgba(34,211,238,0.25);
   }
 
   .card .repo-link {
@@ -260,9 +323,13 @@
     color: var(--accent);
     text-decoration: none;
     transition: 0.2s;
+    font-weight: 600;
   }
 
-  .card .repo-link:hover { text-decoration: underline; }
+  .card .repo-link:hover {
+    color: var(--accent2);
+    letter-spacing: 0.4px;
+  }
 
   .loading {
     color: var(--muted);
@@ -270,6 +337,7 @@
     text-align: center;
     padding: 40px 0;
     width: 100%;
+    animation: pulse 2s infinite;
   }
 
   .skills {
@@ -287,13 +355,14 @@
     color: var(--muted);
     transition: all 0.25s ease;
     backdrop-filter: blur(10px);
+    cursor: default;
   }
 
   .skill:hover {
     color: var(--text);
     border-color: var(--accent);
-    box-shadow: 0 0 18px rgba(124,92,255,0.25);
-    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(124,92,255,0.35);
+    transform: translateY(-3px) scale(1.05);
   }
 
   .discord-card {
@@ -308,6 +377,12 @@
     box-shadow: 0 12px 40px rgba(0,0,0,0.4);
     position: relative;
     overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .discord-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(88,101,242,0.3);
   }
 
   .discord-card::before {
@@ -315,38 +390,37 @@
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--discord), var(--accent2));
+    background: linear-gradient(90deg, var(--discord), var(--accent2), var(--discord));
+    background-size: 200% auto;
+    animation: shine 4s linear infinite;
   }
 
-  .discord-avatar-wrap {
-    position: relative;
-    flex-shrink: 0;
-  }
+  .discord-avatar-wrap { position: relative; flex-shrink: 0; }
 
   .discord-avatar {
-    width: 88px;
-    height: 88px;
+    width: 88px; height: 88px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #2b2f38;
     background: #2b2f38;
+    transition: transform 0.3s ease;
+  }
+
+  .discord-card:hover .discord-avatar {
+    transform: scale(1.06) rotate(2deg);
   }
 
   .discord-status-dot {
     position: absolute;
-    bottom: 4px;
-    right: 4px;
-    width: 18px;
-    height: 18px;
+    bottom: 4px; right: 4px;
+    width: 18px; height: 18px;
     border-radius: 50%;
     background: #f23f43;
     border: 3px solid #1e2128;
+    animation: pulse 1.5s infinite;
   }
 
-  .discord-info {
-    flex: 1;
-    min-width: 220px;
-  }
+  .discord-info { flex: 1; min-width: 220px; }
 
   .discord-name {
     font-size: 20px;
@@ -358,24 +432,10 @@
     flex-wrap: wrap;
   }
 
-  .discord-tag {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
+  .discord-tag { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .discord-about { font-size: 14px; color: #d0d4de; margin-top: 10px; }
 
-  .discord-about {
-    font-size: 14px;
-    color: #d0d4de;
-    margin-top: 10px;
-  }
-
-  .discord-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-  }
+  .discord-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 
   .discord-badge {
     font-size: 11px;
@@ -398,11 +458,13 @@
     font-size: 13px;
     font-weight: 600;
     transition: 0.2s;
+    box-shadow: 0 6px 20px rgba(88,101,242,0.35);
   }
 
   .discord-btn:hover {
     background: #4752c4;
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(88,101,242,0.5);
   }
 
   .contact-box {
@@ -416,6 +478,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    transition: 0.25s;
+  }
+
+  .contact-box:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 30px rgba(124,92,255,0.2);
   }
 
   .contact-box p {
@@ -425,11 +493,12 @@
   }
 
   .contact-box a {
-    color: var(--text);
+    color: #fff;
     text-decoration: none;
     padding: 10px 20px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), #5b3df5);
+    background: linear-gradient(135deg, var(--accent), #5b3df5, var(--accent2));
+    background-size: 200% auto;
     font-size: 14px;
     font-weight: 600;
     transition: all 0.25s ease;
@@ -437,8 +506,9 @@
   }
 
   .contact-box a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 32px rgba(124,92,255,0.5);
+    background-position: right center;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 32px rgba(124,92,255,0.55);
   }
 
   footer {
@@ -450,23 +520,68 @@
 
   .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(.2,.8,.2,1), transform 0.8s cubic-bezier(.2,.8,.2,1);
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .audio-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(18, 20, 28, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 14px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transition: transform 0.25s ease;
   }
+
+  .audio-player:hover { transform: translateY(-3px); }
+
+  .audio-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    box-shadow: 0 0 18px rgba(124,92,255,0.45);
+  }
+
+  .audio-btn:hover { transform: scale(1.1); }
+
+  .audio-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  .audio-label strong { color: #fff; font-weight: 600; }
 
   @media (max-width: 600px) {
     header { padding: 64px 0 36px; }
     .contact-box { flex-direction: column; align-items: flex-start; }
     .discord-card { flex-direction: column; align-items: flex-start; text-align: left; }
+    .audio-player { bottom: 12px; right: 12px; padding: 6px 10px; }
+    .audio-label { display: none; }
   }
 </style>
 </head>
 <body>
+
+<canvas id="particles"></canvas>
 
 <div class="container">
 
@@ -558,9 +673,82 @@
 
 </div>
 
+<div class="audio-player">
+  <button class="audio-btn" id="audioBtn">▶</button>
+  <div class="audio-label">
+    <strong>Рассвет</strong><br>Конец солнечных дней
+  </div>
+  <audio id="bgAudio" loop preload="auto">
+    <source src="https://fine.sunproxy.net/file/VGpYQTUxZHJaY1BLY2crcTNpamRVc01NMUZmWXN4cy9US0lGbWJCb2ZEdjRiYWdQajVvMGNDdFV4UHVLVzlYR3RYVVNxMkthZ1VWVkZRdlNxdUkwVzRlK0ZlSDNnQzZHRHpMN1JWY25oTXc9/konec_solnechnyh_dnej_-_rassvet_Sefon.Pro_(SkySound7.com).mp3" type="audio/mpeg">
+  </audio>
+</div>
+
 <script>
-  const GITHUB_USER = "msc1488";
-  const grid = document.getElementById("projects-grid");
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function initParticles() {
+    particles = [];
+    const count = Math.min(70, Math.floor(W * H / 22000));
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.5 + 0.15
+      });
+    }
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0) p.x = W;
+      if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H;
+      if (p.y > H) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(124, 92, 255, ${p.alpha})`;
+      ctx.fill();
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i], b = particles[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(34, 211, 238, ${0.12 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawParticles);
+  }
+
+  initParticles();
+  drawParticles();
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -571,12 +759,53 @@
     });
   }, { threshold: 0.1 });
 
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  function attachTilt() {
+    document.querySelectorAll(".card").forEach(card => {
+      card.onmousemove = (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rotX = ((y - cy) / cy) * -6;
+        const rotY = ((x - cx) / cx) * 6;
+        card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+      };
+      card.onmouseleave = () => { card.style.transform = ""; };
+    });
+  }
+  attachTilt();
+
+  const audio = document.getElementById("bgAudio");
+  const btn = document.getElementById("audioBtn");
+
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play().then(() => {
+        btn.textContent = "❚❚";
+      }).catch(() => {
+        btn.textContent = "!";
+        setTimeout(() => btn.textContent = "▶", 1500);
+      });
+    } else {
+      audio.pause();
+      btn.textContent = "▶";
+    }
+  });
+
+  audio.addEventListener("pause", () => btn.textContent = "▶");
+  audio.addEventListener("play", () => btn.textContent = "❚❚");
+
+  const GITHUB_USER = "msc1488";
+  const grid = document.getElementById("projects-grid");
+
   async function loadRepos() {
     try {
       const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=12`);
       if (!res.ok) throw new Error("GitHub API error");
       const repos = await res.json();
-
       const filtered = repos.filter(r => !r.fork);
 
       if (!filtered.length) {
@@ -599,12 +828,13 @@
         `;
       }).join("");
 
+      attachTilt();
+
     } catch (e) {
       grid.innerHTML = '<div class="loading">Не удалось загрузить проекты. Проверь соединение.</div>';
     }
   }
 
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
   loadRepos();
 </script>
 
