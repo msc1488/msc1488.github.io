@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>msc1488 — Java Dev / Discord Bots / OSINT</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg2: #12151d;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #e6e8ee;
+    --muted: #8b93a7;
+    --accent: #7c5cff;
+    --accent2: #22d3ee;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: radial-gradient(circle at 20% 0%, #1a1d2b 0%, var(--bg) 45%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    padding: 72px 0 40px;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0 0 40px rgba(124,92,255,0.35);
+  }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: 8px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+  }
+
+  .links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+
+  .links a:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(124,92,255,0.25);
+    transform: translateY(-2px);
+  }
+
+  section {
+    padding: 44px 0;
+  }
+
+  .section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(12px);
+  }
+
+  .card:hover {
+    border-color: rgba(124,92,255,0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .card .tag {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent2);
+    border: 1px solid rgba(34,211,238,0.3);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: 0.2s;
+  }
+
+  .skill:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  footer {
+    text-align: center;
+    padding: 50px 0 70px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: all 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="avatar">M</div>
+    <h1>msc1488</h1>
+    <p class="subtitle">Java Developer • Discord Bots • OSINT • Automation</p>
+
+    <div class="status">
+      <span class="dot"></span>
+      available for interesting projects
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/msc1488" target="_blank">GitHub</a>
+      <a href="https://t.me/kand1datov" target="_blank">Telegram</a>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <div class="section-title">About</div>
+    <p style="color:var(--muted); max-width:700px;">
+      Java-разработчик, пишу Discord-ботов на JDA и автоматизацию. Собираю OSINT-инструменты, ковыряю Minecraft-плагины и лаунчеры. Люблю, когда скрипт делает за тебя то, что раньше занимало час.
+    </p>
+  </section>
+
+  <section class="reveal">
+    <div class="section-title">Projects</div>
+    <div class="grid">
+
+      <div class="card">
+        <h3>discord-mod-bot</h3>
+        <p>Discord-бот на JDA: модерация, кнопки, тикеты, логи, автоподтверждение заявок.</p>
+        <span class="tag">Java • JDA • Discord</span>
+      </div>
+
+      <div class="card">
+        <h3>discord-whitelist-bot</h3>
+        <p>Бот для заявок на вайтлист: кнопки approve/deny, интеграция с Minecraft через RCON.</p>
+        <span class="tag">Java • JDA • RCON</span>
+      </div>
+
+      <div class="card">
+        <h3>whitelistflow</h3>
+        <p>Paper-плагин для Minecraft 1.21.11. Карантинный мир для новых игроков, заявки через Discord-кнопки.</p>
+        <span class="tag">Java • Paper • JDA</span>
+      </div>
+
+      <div class="card">
+        <h3>github-monitor</h3>
+        <p>Telegram-бот, который следит за обновлениями репозиториев на GitHub и кидает уведомления в канал.</p>
+        <span class="tag">Python • Telegram Bot • API</span>
+      </div>
+
+      <div class="card">
+        <h3>zeroday-osint</h3>
+        <p>CLI-тулза для сбора открытых данных: никнеймы, домены, IP, утечки. Всё в одном меню с цветами.</p>
+        <span class="tag">Python • OSINT • CLI</span>
+      </div>
+
+      <div class="card">
+        <h3>minecraft-launcher</h3>
+        <p>Кастомный лаунчер для Minecraft на Electron + React. Лицензия через Microsoft Device Code Flow, оффлайн-режим.</p>
+        <span class="tag">Electron • React • TS</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-title">Skills</div>
+    <div class="skills">
+      <span class="skill">Java</span>
+      <span class="skill">Java 21</span>
+      <span class="skill">JDA / Discord Bots</span>
+      <span class="skill">Paper / Fabric</span>
+      <span class="skill">Python</span>
+      <span class="skill">JavaScript / TS</span>
+      <span class="skill">React</span>
+      <span class="skill">Electron</span>
+      <span class="skill">OSINT</span>
+      <span class="skill">Telegram Bots</span>
+      <span class="skill">Linux</span>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-title">Contact</div>
+    <p style="color:var(--muted);">
+      Пиши в <a href="https://t.me/kand1datov" target="_blank" style="color:var(--accent); text-decoration:none;">Telegram</a> или смотри <a href="https://github.com/msc1488" target="_blank" style="color:var(--accent); text-decoration:none;">GitHub</a>.
+    </p>
+  </section>
+
+  <footer>
+    © 2026 msc1488 · Built with too much caffeine
+  </footer>
+
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
