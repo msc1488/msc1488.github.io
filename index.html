@@ -781,22 +781,46 @@
   const audio = document.getElementById("bgAudio");
   const btn = document.getElementById("audioBtn");
 
-  btn.addEventListener("click", () => {
+  function updateBtn() {
+    btn.textContent = audio.paused ? "▶" : "❚❚";
+  }
+
+  function tryPlay() {
+    audio.volume = 0.5;
+    audio.play().then(updateBtn).catch(updateBtn);
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (audio.paused) {
-      audio.play().then(() => {
-        btn.textContent = "❚❚";
-      }).catch(() => {
-        btn.textContent = "!";
-        setTimeout(() => btn.textContent = "▶", 1500);
-      });
+      audio.play().then(updateBtn).catch(updateBtn);
     } else {
       audio.pause();
-      btn.textContent = "▶";
+      updateBtn();
     }
   });
 
-  audio.addEventListener("pause", () => btn.textContent = "▶");
-  audio.addEventListener("play", () => btn.textContent = "❚❚");
+  audio.addEventListener("pause", updateBtn);
+  audio.addEventListener("play", updateBtn);
+
+  window.addEventListener("load", () => {
+    tryPlay();
+  });
+
+  const startOnInteraction = () => {
+    if (audio.paused) {
+      tryPlay();
+    }
+    document.removeEventListener("click", startOnInteraction);
+    document.removeEventListener("touchstart", startOnInteraction);
+    document.removeEventListener("keydown", startOnInteraction);
+    document.removeEventListener("scroll", startOnInteraction);
+  };
+
+  document.addEventListener("click", startOnInteraction, { once: true });
+  document.addEventListener("touchstart", startOnInteraction, { once: true });
+  document.addEventListener("keydown", startOnInteraction, { once: true });
+  document.addEventListener("scroll", startOnInteraction, { once: true });
 
   const GITHUB_USER = "msc1488";
   const grid = document.getElementById("projects-grid");
