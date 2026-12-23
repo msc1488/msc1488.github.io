@@ -559,7 +559,100 @@
       .project-card { min-width: 0; }
       .project-card h3, .project-card p { overflow-wrap: anywhere; }
     }
-\n  </style>
+\n
+
+    /* Responsive refinement: phones, tablets and touch devices */
+    .wrap { width:min(var(--max), calc(100% - 48px)); }
+    img,svg { max-width:100%; }
+    .hero-copy,.about-main p,.feature p,.contact p { overflow-wrap:anywhere; }
+    .nav-links { flex-wrap:nowrap; }
+    .button { min-height:44px; }
+    @media (min-width:761px) and (max-width:1100px) {
+      .hero { gap:28px; grid-template-columns:1.05fr .95fr; min-height:570px; }
+      .hero h1 { font-size:clamp(58px,7vw,82px); }
+      .about-grid { grid-template-columns:1fr 1fr; }
+      .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .skills-layout { grid-template-columns:1fr 1.6fr; gap:20px; }
+      .feature { padding:26px; }
+    }
+    @media (max-width:760px) {
+      .wrap { width:calc(100% - 36px); }
+      .topbar { backdrop-filter:blur(14px); }
+      .nav { height:auto; min-height:64px; gap:12px; align-items:center; }
+      .nav-links { display:flex; flex:1; min-width:0; overflow-x:auto; overflow-y:hidden; gap:16px; padding:10px 1px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .nav-links::-webkit-scrollbar { display:none; }
+      .nav-links a, .nav-links a:not(.nav-cta) { display:inline-flex; flex:0 0 auto; align-items:center; min-height:40px; white-space:nowrap; font-size:12px; }
+      .nav-cta { display:none; }
+      .hero { min-height:0; grid-template-columns:minmax(0,1fr); padding:62px 0 42px; gap:14px; }
+      .hero h1 { font-size:clamp(48px,10vw,76px); overflow-wrap:anywhere; }
+      .hero-copy { font-size:15px; }
+      .visual { min-height:290px; }
+      .orbit { width:min(76vw,290px); }
+      .profile-card { width:min(270px,78vw); }
+      .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .metric { padding:16px 13px; }
+      .metric+.metric { border-left:1px solid var(--line); border-top:0; }
+      .metric-value { font-size:clamp(16px,3vw,21px); }
+      .metric-label { font-size:9px; }
+      section { padding:58px 0; }
+      .section-head { align-items:flex-start; flex-direction:column; gap:8px; }
+      .section-note { display:block; }
+      .about-grid,.skills-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+      .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .feature { grid-template-columns:minmax(0,1fr); gap:18px; padding:24px; }
+      .feature .button { justify-self:start; white-space:normal; }
+      .skill-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .contact { align-items:flex-start; flex-direction:column; gap:20px; padding:24px; }
+      .contact-links { display:flex; flex-wrap:wrap; gap:9px; }
+      .footer-inner { gap:14px; }
+    }
+    @media (max-width:520px) {
+      .wrap { width:calc(100% - 30px); }
+      .brand { flex:0 0 auto; font-size:13px; }
+      .brand-mark { width:29px; height:29px; }
+      .nav { gap:8px; }
+      .nav-links { gap:13px; }
+      .nav-links a,.nav-links a:not(.nav-cta) { font-size:11px; }
+      .hero { padding-top:48px; }
+      .hero h1 { font-size:clamp(43px,13vw,64px); }
+      .hero-actions { display:grid; grid-template-columns:1fr; }
+      .hero-actions .button { width:100%; }
+      .hero-meta { flex-wrap:wrap; gap:10px 15px; font-size:10px; }
+      .visual { min-height:260px; }
+      .orbit { width:min(72vw,250px); }
+      .profile-card { width:min(245px,78vw); padding:20px; }
+      .metrics { grid-template-columns:1fr; }
+      .metric { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 16px; }
+      .metric+.metric { border-left:0; border-top:1px solid var(--line); }
+      .metric-label { margin:0; text-align:right; }
+      section { padding:49px 0; }
+      .panel { padding:20px; }
+      .feature { padding:20px; }
+      .feature h3 { font-size:26px; }
+      .project-tools { width:100%; }
+      .search { width:100%; max-width:none; min-height:44px; }
+      .project-grid,.skill-groups { grid-template-columns:minmax(0,1fr); }
+      .project-card { min-height:170px; }
+      .contact-links { width:100%; }
+      .contact-links .button { flex:1 1 100%; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (hover:none) {
+      .button:hover,.project-card:hover,.metric:hover,.skill-group:hover { transform:none; }
+      .discord-open { opacity:1; transform:none; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .hero-copy,.hero-actions,.hero-meta { animation:soft-enter .8s both; }
+      .hero-actions { animation-delay:.1s; }
+      .hero-meta { animation-delay:.18s; }
+      .section-head { transition:transform .55s ease,opacity .55s ease; }
+      .reveal.visible .section-head { animation:soft-enter .65s both; }
+      .tag { transition:background .2s ease,border-color .2s ease,transform .2s ease; }
+      .tag:hover { transform:translateY(-2px); border-color:rgba(197,167,122,.4); background:rgba(197,167,122,.08); }
+      @keyframes soft-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    }
+
+  </style>
 </head>
 <body>
   <div class="topbar"><nav class="wrap nav" aria-label="Основная навигация">
@@ -590,8 +683,10 @@
       <div class="about-grid"><div class="panel about-main"><p>Больше всего меня занимают Java-разработка, Discord-инструменты и Minecraft. Иногда берусь за автоматизацию или просто разбираю чужие решения, чтобы понять, почему они работают именно так.</p><p>Часть времени уходит на эксперименты и новые инструменты, часть — на игровые сообщества. Не всё превращается в готовый проект, но почти всегда находится что-нибудь интересное.</p></div><div class="panel about-aside"><div><div class="code-label">// ЧЕМ ЗАНИМАЮСЬ</div><div class="code-lines"><div><span class="key">const</span> focus = <span class="value">"building"</span>;</div><div><span class="key">const</span> learning = <span class="value">"new things"</span>;</div><div><span class="key">const</span> coffee = <span class="value">true</span>;</div><div class="comment">// пробую, ошибаюсь, исправляю.</div></div></div><div class="code-label">МЕНЬШЕ СЛОВ — БОЛЬШЕ ПРАКТИКИ</div></div></div>
     </section>
 
-    <section id="featured" class="reveal"><div class="section-head"><div><div class="section-kicker">02 / Community</div><h2>Сервер, в команде которого я работал</h2></div></div>
+    <section id="featured" class="reveal"><div class="section-head"><div><div class="section-kicker">02 / Community</div><h2>Серверы, в командах которых я работал</h2></div></div>
       <div class="feature"><div class="feature-content"><div class="feature-label"><i class="live-dot"></i> БЫВШИЙ АДМИНИСТРАТОР РЕЖИМА VANILLA+</div><h3>CivWorld</h3><p>CivWorld — Minecraft-сервер с несколькими режимами: Parkour Civilization, PvP-цивилизация, Vanilla+ и FlashSpeedrun. Раньше я работал администратором Vanilla+ — помогал игрокам и следил, чтобы на режиме всё было в порядке.</p><div class="tags"><span class="tag">Minecraft</span><span class="tag">Parkour Civilization</span><span class="tag">PvP</span><span class="tag">Vanilla+</span><span class="tag">Администратор Vanilla+</span><span class="tag">FlashSpeedrun</span></div></div><div class="feature-actions"><a class="button primary" href="https://civworld.ru/" target="_blank" rel="noopener noreferrer">Сайт CivWorld <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="button secondary" href="https://dsc.gg/civworld" target="_blank" rel="noopener noreferrer">Discord-сообщество <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      <div class="feature"><div class="feature-content"><div class="feature-label"><i class="live-dot"></i> БЫВШИЙ ТЕХНИЧЕСКИЙ АДМИНИСТРАТОР</div><h3>Преколливуд (Precollivood)</h3><p>Precollivood — Minecraft-сервер, в команде которого я работал техническим администратором.</p><div class="tags"><span class="tag">Minecraft</span><span class="tag">Precollivood</span><span class="tag">Технический администратор</span></div></div><div class="feature-actions"><a class="button secondary" href="https://discord.gg/precollivood" target="_blank" rel="noopener noreferrer">Discord-сообщество <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      <div class="feature"><div class="feature-content"><div class="feature-label"><i class="live-dot"></i> НЕБОЛЬШИЕ MINECRAFT-ПРОЕКТЫ</div><h3>Помощь небольшим серверам</h3><p>Помимо работы в командах серверов, я находил небольших создателей Minecraft-проектов на YouTube и безвозмездно помогал им с технической частью серверов: настройкой, решением проблем и поддержкой работоспособности. Могу помочь и с твоим сервером — совершенно бесплатно. Просто напиши мне в Discord!</p><div class="tags"><span class="tag">Minecraft</span><span class="tag">Техническая поддержка</span><span class="tag">Настройка серверов</span><span class="tag">Волонтёрство</span></div></div><div class="feature-actions"><a class="button secondary" href="https://discord.gg/precollivood" target="_blank" rel="noopener noreferrer">Написать в Discord <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
     </section>
 
     <section id="work" class="reveal"><div class="section-head"><div><div class="section-kicker">03 / Selected work</div><h2>Что лежит на GitHub</h2></div><div class="project-tools"><input id="projectSearch" class="search" type="search" placeholder="Поиск по проектам…" aria-label="Поиск по проектам"></div></div><div id="projects-grid" class="project-grid" aria-live="polite"><div class="empty">Загружаю проекты с GitHub…</div></div></section>
